@@ -8,6 +8,26 @@
 
 ---
 
+## 更新记录
+
+### v1.1（2026-12-31）— 界面重制
+
+- **XML 布局 + 新主题**：由代码拼控件改为 `res/layout/activity_main.xml`，深蓝渐变背景、圆角卡片（状态 / 进度 / 阶段 / 日志）、卡片描边与统一配色（`colors.xml`）。
+- **状态卡**：Shizuku、KernelSU 各带状态圆点（绿=就绪 / 黄=待授权 / 灰=未连接）；「授权 / 重连 Shizuku」改为胶囊功能键。
+- **进度卡**：当前阶段标题 + 右上角大号百分比 + 圆角渐变进度条 + 等待提示（超时变黄）。
+- **阶段列表**：8 个阶段逐行显示，○ 待执行 → ◉ 进行中 → ✓ 完成 → ✗ 失败。
+- **按钮区**：主按钮「开始提权」蓝紫渐变；「仅验证」「停止」「复制日志」三个次级按钮（停止为红调，未运行时禁用；「仅验证」运行期间同步禁用开始/验证）。
+- **顶部时钟**：右上角实时时钟（等宽字体，每秒刷新）。
+- **日志卡**：独立深色日志卡片，等宽字体、可选中、自动滚到底部。
+- **应用图标**：新增矢量图标 `ic_wlz`（盾牌 + 闪电）。
+- 版本号：versionName **1.1** / versionCode **2**。
+
+### v1.0 — 首个版本
+
+- Shizuku UserService + AIDL 执行 `/sdcard/KernelSU/setup.sh`，8 阶段进度条、等待计时、实时日志、复制日志。
+
+---
+
 ## 原理
 
 ```
@@ -96,7 +116,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 │       ├── java/com/wlz/temproot/       # 自研：MainActivity, RootShellService
 │       ├── java/rikka/shizuku/          # Shizuku API 同源源码
 │       ├── java/androidx/annotation/    # 编译期注解 stub
-│       └── res/values/                  # strings.xml, styles.xml
+│       └── res/                         # layout/activity_main.xml、drawable（渐变/卡片/按钮/进度条/状态点/图标）、color、values
 ├── docs/DEVICE_NOTES.md                 # 设备探测、CVE 判定与适配记录
 ├── build.ps1                            # 9 步可复现构建脚本
 ├── LICENSE                              # Apache-2.0
@@ -112,7 +132,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 | 授权 / 重连 Shizuku | 请求 Shizuku 权限并绑定 UserService |
 | 开始提权 | 执行 `/sdcard/KernelSU/setup.sh`，8 阶段进度条 + 逐行日志 |
 | 仅验证 | 执行 `/sdcard/KernelSU/verify.sh`，输出 `VERIFY_OK` |
-| 停止 | 终止当前执行进程 |
+| 停止 | 终止当前执行进程（仅运行中可用） |
 | 复制日志 | 复制完整实时日志便于排障 |
 
 8 个阶段覆盖：环境检查 → KASLR slide 探测 → 漏洞触发 → root 通道建立 → STP 检测清除 → `kernelsu.ko` 加载 → 用户态与管理器就绪 → `VERIFY_OK` 校验。停滞时界面显示等待计时，便于定位卡点。

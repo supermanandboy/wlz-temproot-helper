@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_top">#0C1729</color>
+    <color name="bg_bottom">#080D18</color>
+    <color name="card">#13213A</color>
+    <color name="card_stroke">#24395C</color>
+    <color name="card_log">#0A1628</color>
+    <color name="card_log_stroke">#1B3157</color>
+    <color name="text_primary">#F2F7FF</color>
+    <color name="text_secondary">#93ABC8</color>
+    <color name="text_muted">#67819F</color>
+    <color name="accent">#4F8CFF</color>
+    <color name="accent_light">#7DD3FC</color>
+    <color name="log_text">#C9DDF5</color>
+    <color name="success">#34D399</color>
+    <color name="warn">#F59E0B</color>
+</resources>
