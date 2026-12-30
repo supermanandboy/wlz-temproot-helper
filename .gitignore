@@ -1,0 +1,29 @@
+# Toolchain (JDK / Android build-tools / platform) - not source code
+toolchain/
+
+# Build outputs
+build/
+*.apk
+*.apk.idsig
+*.dex
+*.class
+*.jar
+*.zip
+
+# Signing keys - NEVER commit private keys
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Local IDE / OS / logs
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
+
+# WorkBuddy project metadata
+.workbuddy/
