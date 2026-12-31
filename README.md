@@ -10,6 +10,11 @@
 
 ## 更新记录
 
+### v1.1.1（2026-12-31）— 标题自适应
+
+- 顶栏标题 `WLZ-AN00 临时 Root 助手` 增加 `maxLines=1` 与 `autoSizeTextType=uniform`（14sp–21sp），修复 360dp 屏宽下标题被时钟挤成两行的问题；真机（WLZ-AN00）验证单行显示。
+- versionName **1.1.1** / versionCode **3**。
+
 ### v1.1（2026-12-31）— 界面重制
 
 - **XML 布局 + 新主题**：由代码拼控件改为 `res/layout/activity_main.xml`，深蓝渐变背景、圆角卡片（状态 / 进度 / 阶段 / 日志）、卡片描边与统一配色（`colors.xml`）。

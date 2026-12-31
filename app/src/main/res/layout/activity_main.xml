@@ -25,9 +25,13 @@
             android:layout_weight="1"
             android:fontFamily="sans-serif"
             android:letterSpacing="0.02"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="14sp"
+            android:autoSizeMaxTextSize="21sp"
+            android:autoSizeStepGranularity="1sp"
             android:text="WLZ-AN00 临时 Root 助手"
             android:textColor="@color/text_primary"
-            android:textSize="21sp"
             android:textStyle="bold" />
 
         <TextView

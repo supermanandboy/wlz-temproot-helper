@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
   WLZ TempRoot Helper - reproducible local build (Windows PowerShell)
   No Android SDK / Gradle required: only JDK 17 + Android build-tools + platform android.jar.
@@ -42,7 +42,7 @@ Write-Host '[2/9] aapt2 link'
     --manifest "$app\src\main\AndroidManifest.xml" `
     "$out\res.zip" --java "$out\gen" `
     --min-sdk-version 26 --target-sdk-version 33 `
-    --version-code 2 --version-name 1.1
+    --version-code 3 --version-name 1.1.1
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 
 Write-Host '[3/9] aidl'
