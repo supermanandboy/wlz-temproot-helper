@@ -8,6 +8,12 @@
 
 ---
 
+## 下载
+
+安装包发布在 GitHub Releases：[v1.1.1 · WLZ-TempRoot-Helper.apk](https://github.com/supermanandboy/wlz-temproot-helper/releases/download/v1.1.1/WLZ-TempRoot-Helper.apk)（全部版本见 [Releases](https://github.com/supermanandboy/wlz-temproot-helper/releases)）。仓库内只保留源码，不含 APK / keystore。
+
+---
+
 ## 更新记录
 
 ### v1.1.1（2026-12-31）— 标题自适应
